@@ -59,17 +59,25 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const res = await fetch(FORM_ENDPOINT, {
           method: 'POST',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload),
         });
-        const result = await res.json().catch(() => ({ status: res.ok ? 'success' : 'error' }));
+        const text = await res.text();
+        let result;
+        try {
+          result = JSON.parse(text);
+        } catch (_) {
+          result = { status: res.ok ? 'success' : 'error', message: text.slice(0, 140) };
+        }
         if (result.status === 'success') {
           showAlert('Thank you! Your inquiry has been sent. Our dispatch desk will contact you shortly.', false);
           form.reset();
         } else {
-          throw new Error(result.message || 'Submission failed');
+          showAlert(`Submission error: ${result.message || 'Please try again or call/WhatsApp +91 82950-48698.'}`, true);
         }
-      } catch (_) {
+      } catch (err) {
+        console.error('Form submission failed:', err);
         showAlert('Could not send right now. Please try again or call/WhatsApp +91 82950-48698.', true);
       } finally {
         if (submitBtn) {
