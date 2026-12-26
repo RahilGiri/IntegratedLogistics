@@ -3,4 +3,4 @@ Allow: /
 Disallow: /google-apps-script/
 Disallow: /*.py$
 
-Sitemap: https://integratedlogistics.co.in/sitemap.xml
+Sitemap: https://www.integratedlogistics.co.in/sitemap.xml
