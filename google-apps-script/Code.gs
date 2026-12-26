@@ -1,24 +1,18 @@
 /**
  * Integrated Logistics — Google Apps Script Backend for Website Forms
  *
- * Saves every Quick-Quote Drawer & Contact Form submission to a Google Sheet
- * and emails an instant alert to admin@integratedlogistics.co.in,
- * vikasgiri2008@gmail.com, and rahilgiri1316@gmail.com.
- *
- * SETUP (takes ~2 minutes):
- * 1. Create a new Google Sheet (e.g. "Integrated Logistics Inquiries").
- * 2. Open Extensions -> Apps Script.
- * 3. Delete any default code and paste this entire file.
- * 4. Click Deploy -> New deployment -> Select type: Web app.
- * 5. Set "Execute as": Me
- *    Set "Who has access": Anyone
- * 6. Click Deploy, authorize permissions, and copy the Web app URL
- *    (looks like: https://script.google.com/macros/s/XXXX/exec).
- * 7. Paste that URL into FORM_ENDPOINT at the top of js/main.js.
+ * Works BOTH inside a Google Sheet OR as a standalone Apps Script project!
+ * - If standalone, it automatically creates a Google Sheet named
+ *   "Integrated Logistics Inquiries" on the first submission and remembers it.
+ * - Emails an instant alert (with a link to the Sheet) to:
+ *   admin@integratedlogistics.co.in, vikasgiri2008@gmail.com, rahilgiri1316@gmail.com
  */
 
 const NOTIFY_EMAIL = 'admin@integratedlogistics.co.in,vikasgiri2008@gmail.com,rahilgiri1316@gmail.com';
 const SHEET_NAME = 'Inquiries';
+const SPREADSHEET_TITLE = 'Integrated Logistics Inquiries';
+// Optional: paste an existing Google Sheet ID here if you already created one
+const SPREADSHEET_ID = '';
 
 const HEADERS = [
   'Timestamp (IST)',
@@ -33,6 +27,28 @@ const HEADERS = [
   'Message / Cargo Details',
   'Page URL',
 ];
+
+function getTargetSpreadsheet_() {
+  if (SPREADSHEET_ID && SPREADSHEET_ID.trim() !== '') {
+    return SpreadsheetApp.openById(SPREADSHEET_ID.trim());
+  }
+  const active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) {
+    return active;
+  }
+  const props = PropertiesService.getScriptProperties();
+  const savedId = props.getProperty('INQUIRIES_SHEET_ID');
+  if (savedId) {
+    try {
+      return SpreadsheetApp.openById(savedId);
+    } catch (_) {
+      // Saved sheet was deleted/moved; create a fresh one below
+    }
+  }
+  const created = SpreadsheetApp.create(SPREADSHEET_TITLE);
+  props.setProperty('INQUIRIES_SHEET_ID', created.getId());
+  return created;
+}
 
 function doPost(e) {
   try {
@@ -65,8 +81,8 @@ function doPost(e) {
       clean_(data.pageUrl),
     ];
 
-    // 1. Append to Google Sheet (auto-creates tab + headers on first run)
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    // 1. Append to Google Sheet (auto-creates sheet, tab & headers if needed)
+    const ss = getTargetSpreadsheet_();
     let sheet = ss.getSheetByName(SHEET_NAME);
     if (!sheet) {
       sheet = ss.insertSheet(SHEET_NAME);
@@ -78,7 +94,7 @@ function doPost(e) {
     }
     sheet.appendRow(row);
 
-    // 2. Send instant email notification
+    // 2. Send instant email notification with direct link to the Sheet
     const routeText = (data.origin || data.destination)
       ? `${clean_(data.origin) || '—'} → ${clean_(data.destination) || '—'}`
       : 'Not specified';
@@ -98,6 +114,7 @@ function doPost(e) {
       'Cargo Details / Message:',
       clean_(data.message) || '—',
       '',
+      `Google Sheet: ${ss.getUrl()}`,
       `Submitted from: ${clean_(data.pageUrl) || '—'}`,
     ].join('\n');
 
