@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://integratedlogistics.co.in/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://integratedlogistics.co.in/images/hero-highway.jpg</image:loc>
+      <image:title>Integrated Logistics PAN-India Fleet</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://integratedlogistics.co.in/services.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://integratedlogistics.co.in/images/ptl-cargo.jpg</image:loc>
+      <image:title>FTL, PTL, Express &amp; Warehousing Services</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://integratedlogistics.co.in/network.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://integratedlogistics.co.in/images/hub-control.jpg</image:loc>
+      <image:title>PAN-India Offices &amp; 100+ Cities Network</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://integratedlogistics.co.in/contact.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://integratedlogistics.co.in/images/ptl-cargo.jpg</image:loc>
+      <image:title>Contact Integrated Logistics for Freight Quotes</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://integratedlogistics.co.in/about.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://integratedlogistics.co.in/images/fleet-lineup.jpg</image:loc>
+      <image:title>About Integrated Logistics Since 2017</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://integratedlogistics.co.in/gallery.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://integratedlogistics.co.in/images/fleet-lineup.jpg</image:loc>
+      <image:title>Fleet &amp; Warehouse Gallery</image:title>
+    </image:image>
+  </url>
+</urlset>
