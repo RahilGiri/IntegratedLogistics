@@ -619,12 +619,13 @@ p { color: var(--muted); }
   color: var(--subtle);
   margin-bottom: 0.5rem;
 }
-.india-svg { width: 100%; max-width: 420px; height: auto; }
+.india-svg { width: 100%; max-width: 470px; height: auto; }
 .india-outline {
   fill: var(--bg-stone);
-  stroke: var(--border-strong);
-  stroke-width: 1.5;
+  stroke: #B8B2A6;
+  stroke-width: 1.15;
   stroke-linejoin: round;
+  stroke-linecap: round;
 }
 .corridor-line {
   fill: none;
@@ -640,10 +641,14 @@ p { color: var(--muted); }
 }
 .feeder-city circle { fill: var(--subtle); }
 .feeder-city text {
-  fill: var(--subtle);
+  fill: var(--muted);
   font-family: var(--font-body);
-  font-size: 8.5px;
+  font-size: 9px;
   font-weight: 500;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
 }
 .hub-pin { cursor: pointer; outline: none; }
 .hub-pin-ring {
@@ -664,6 +669,10 @@ p { color: var(--muted); }
   font-family: var(--font-heading);
   font-size: 10.5px;
   font-weight: 700;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 .hub-pin:hover .hub-pin-core,
 .hub-pin:focus-visible .hub-pin-core,
