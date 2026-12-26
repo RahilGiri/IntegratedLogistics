@@ -2,7 +2,8 @@
  * Integrated Logistics — Google Apps Script Backend for Website Forms
  *
  * Saves every Quick-Quote Drawer & Contact Form submission to a Google Sheet
- * and emails an instant alert to integratedlogistics2018@gmail.com.
+ * and emails an instant alert to admin@integratedlogistics.co.in,
+ * vikasgiri2008@gmail.com, and rahilgiri1316@gmail.com.
  *
  * SETUP (takes ~2 minutes):
  * 1. Create a new Google Sheet (e.g. "Integrated Logistics Inquiries").
@@ -16,7 +17,7 @@
  * 7. Paste that URL into FORM_ENDPOINT at the top of js/main.js.
  */
 
-const NOTIFY_EMAIL = 'integratedlogistics2018@gmail.com';
+const NOTIFY_EMAIL = 'admin@integratedlogistics.co.in,vikasgiri2008@gmail.com,rahilgiri1316@gmail.com';
 const SHEET_NAME = 'Inquiries';
 
 const HEADERS = [

@@ -4,7 +4,7 @@
 
 // Paste your deployed Google Apps Script Web App URL below (from google-apps-script/Code.gs)
 // Example: 'https://script.google.com/macros/s/AKfycb.../exec'
-const FORM_ENDPOINT = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzEA3lxqUj7X-o2rgHhFNmPPh0YmFtmHwJ7l7jelDmgqtVsc3TiU8PXwyceDcYmZ9TM8Q/exec';
 
 document.addEventListener('DOMContentLoaded', () => {
   // Shared Google Apps Script form submission handler
@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
       address: 'Plot No. 79, Gali No. 2, Ganesh Nagar, Delhi Road, Hissar – 125001',
       phone: '82950-48698, 98185-53144',
       tel: '8295048698',
-      email: 'integratedlogistics2018@gmail.com',
+      email: 'admin@integratedlogistics.co.in',
       facilities: ['Head Admin', 'Central Booking', 'GST Desk'],
       corridors: ['hissar-delhi', 'hissar-jaipur'],
     },
@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
       address: '582, G/F, Zindpur Village, Near SDM Office, Alipur, Delhi – 110036',
       phone: '93068-62567',
       tel: '9306862567',
-      email: 'integratedlogistics2018@gmail.com',
+      email: 'admin@integratedlogistics.co.in',
       facilities: ['Fleet Management', 'Dispatch Control', '24×7 Line Desk'],
       corridors: ['hissar-delhi', 'delhi-jaipur', 'delhi-chd'],
     },
@@ -310,7 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
       address: 'A-8, Estate, Nr. Ujala Circle, Sarkhej, Ahmedabad – 382210',
       phone: '82950-48697',
       tel: '8295048697',
-      email: 'integratedlogistics2018@gmail.com',
+      email: 'admin@integratedlogistics.co.in',
       facilities: ['Freight Booking', 'Regional Consolidation', 'Express Feeder'],
       corridors: ['delhi-jaipur', 'jaipur-amd', 'amd-ank'],
     },
@@ -321,7 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
       address: '182, Sitaram Market, Old N.H-8, Ankleshwar – 393002',
       phone: '82950-48695, 96648-74523',
       tel: '8295048695',
-      email: 'integratedlogistics2018@gmail.com',
+      email: 'admin@integratedlogistics.co.in',
       facilities: ['50,000 sq ft Warehouse', '24/7 Loading Docks', 'CCTV Security'],
       corridors: ['amd-ank', 'ank-vapi'],
     },
@@ -332,7 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
       address: 'Shop No. 1, Ground Floor, Old Check Post, Vapi – 396195',
       phone: '82950-48696',
       tel: '8295048696',
-      email: 'integratedlogistics2018@gmail.com',
+      email: 'admin@integratedlogistics.co.in',
       facilities: ['Booking Desk', 'Local Distribution', 'Industrial Belt'],
       corridors: ['ank-vapi', 'vapi-mum'],
     },
@@ -343,7 +343,7 @@ document.addEventListener('DOMContentLoaded', () => {
       address: 'Sonapur, Bhiwandi, Maharashtra',
       phone: '82950-48698',
       tel: '8295048698',
-      email: 'integratedlogistics2018@gmail.com',
+      email: 'admin@integratedlogistics.co.in',
       facilities: ['Freight Booking', 'Cargo Staging', 'Maharashtra Corridor'],
       corridors: ['vapi-mum', 'mum-pune'],
     },
